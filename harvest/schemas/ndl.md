@@ -11,12 +11,55 @@ Tokiwa, and the epidoc-cn corpus cites Chavannes **nowhere** while citing
 `Sekino_Tokiwa1925_31` and `Tokiwa_Sekino1939-1941` five times between them. The works the
 project actually uses are at the NDL.
 
-## The licence rule, first
+## The access rule, first
 
-Every manifest carries an **Access Restrictions** field. Only `PDM`, the Public Domain Mark,
-is kept; the harvester refuses everything else outright rather than registering a link the
-reader cannot open. `build_books.py` prints `non-PDM volumes: N (must be 0)` as a standing
-check, and the resolver's test asserts the same over the built file.
+The library serves three tiers, and the register treats them differently because what a
+reader can do with each is different.
+
+| tier, in the library's words | who can open it | what the register holds |
+|---|---|---|
+| `インターネット公開` (PDM) | anyone, anywhere | the manifest, the page anchors, embeddable images |
+| `図書館・個人送信対象` | a registered NDL user, from home | **the item page, and nothing else** |
+| `国立国会図書館内限定公開` alone | inside the library only | nothing; refused |
+
+An item routinely carries the second and third together, which reads as "in-library, and
+eligible for transmission". The transmission is what decides, because it is what a reader
+with an account can actually open.
+
+**How the tier is read, not assumed.** For a PDM item it is the manifest's **Access
+Restrictions** field. For anything else there is no manifest to read: the endpoint answers
+`200` with `{"itemId": "...", "checkResult": "NG"}` and says nothing about why. The tier
+then comes from `dcterms:accessRights` in NDL Search's OAI-PMH record:
+
+```
+https://ndlsearch.ndl.go.jp/api/oaipmh?verb=GetRecord&metadataPrefix=dcndl
+  &identifier=oai:ndlsearch.ndl.go.jp:R100000039-<pid>
+```
+
+This is the only machine-readable statement of it that was found. The item page is a
+JavaScript shell of four kilobytes; `dl.ndl.go.jp/api/item/<pid>` and the OAI endpoint on
+`dl.ndl.go.jp` both answer with errors; SRU by identifier returns nothing.
+
+### Why the link-only tier exists at all
+
+The register's rule was originally PDM or nothing, on the ground that a link a reader cannot
+open is worse than no link. 書道全集 is the case that showed the rule was too blunt. All 27
+volumes of the Heibonsha 1930–1932 set are digitised, and every one is
+`図書館・個人送信対象`: closed to the open web, and open to anyone with a free NDL account.
+That is a door, not a wall, and withholding the link helps nobody.
+
+So the tier enters the register as **link-only**, and the distinction is kept mechanically
+rather than by intention:
+
+- `embed` and `link_only` are exclusive, and the test asserts it;
+- a link-only volume's `manifest`, `canvas_url_template` and `frame_url_template` are
+  **null and empty**, set so in `build_books.py` regardless of what the harvest produced,
+  so the viewer has nothing to take even if some later change asked it to;
+- the resolver returns one side, `kind: "volume"`, `restricted: true`, `embeddable: false`;
+- the interface labels the chip **sign-in** rather than leaving the reader to discover it.
+
+`build_books.py` prints both standing checks: `embeddable NDL volumes that are not PDM: N
+(must be 0)` and `link-only volumes carrying a manifest: N (must be 0)`.
 
 This matters because the same work exists at two access levels. 支那文化史蹟 was digitised twice:
 
@@ -182,11 +225,35 @@ checked against the table of contents: 孔子廟 on printed page 1 is index 6 an
 | 支那文化史蹟 (1939–1941) | `Tokiwa_Sekino1939-1941` | 12 plates + 12 text, **complete** | 609 | 1326 |
 | 支那佛教史蹟 (1925–1931) | `Sekino_Tokiwa1925_31` | 3 plates + 3 text, partial | 42 | 292 |
 
-**30 volumes, all PDM, 639 exact page anchors, 1618 plates placed in their discussion.** 支那佛教史蹟 plate volume 3 and the later
+| 書道全集 (1930–1941) | `ShodoZenshu1930_32` | 27, complete | **link-only** | — |
+
+**30 embeddable volumes, all PDM, 639 exact page anchors, 1618 plates placed in their discussion, and 27 link-only volumes.** 支那佛教史蹟 plate volume 3 and the later
 volumes are digitised but in-library only, so they are deliberately absent.
 
 Not at the NDL as open items, though cited by the corpus: 支那佛教史蹟踏査記 (`Tokiwa1938`) and
 支那佛教史迹 1923 (`Tokiwa1923`).
+
+## 書道全集, and what was left out
+
+The corpus cites neither 書道全集 edition, but the bibliography registers both
+(`ShodoZenshu1930_32`, 27 volumes, 平凡社; `ShodoZenshu1954_68`, 26 volumes), and it is a
+standard plate collection, so a reader who meets the citekey should be able to reach the
+volume.
+
+Discovery is `harvest/books/discover_ndl.py`, which turns a title search into reviewable
+seed lines with the tier already read. It found **83 digitised items** under that title,
+every one restricted and none PDM:
+
+| items | what they are | in the register |
+|---|---|---|
+| 27 | 平凡社 1930–1932, the set the biblio record registers | **yes**, link-only |
+| 27 | the same set digitised a second time, titled 書道全集 : 27巻 | no; one copy is enough |
+| 20 | the 漢字部 reissue, 1935–1936 | no |
+| 3 | the 1954–1968 set (volume 1 and two 別巻) | no; the set is not complete and uncited |
+| (12) | 現代書道全集, a different work | excluded by the title filter |
+
+Neither edition is on the Internet Archive (a title search returns nothing) or at Toyo
+Bunko. The NDL is the only digitisation, and that is the tier it comes at.
 
 ## Adding a work
 

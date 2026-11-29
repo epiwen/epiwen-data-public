@@ -3,7 +3,9 @@
 # work_title     for display
 # tb_shelfmark   Toyo Bunko / NII Digital Silk Road call number, or "-"
 # tb_vols        comma-separated V-n list, or "-"
-# ia_ids         comma-separated Internet Archive identifiers, or "-"
+# ia_ids         comma-separated Internet Archive identifiers, or "-".
+#                An id may be written id@series:vol where a work's volumes are
+#                parallel parts, as 金石索 is 金索 1-6 beside 石索 1-6.
 #
 # Toyo Bunko holds 20 Chavannes volumes in all; adding one is a line here.
 # Full author list: https://dsr.nii.ac.jp/toyobunko/creator/edouard_chavannes.html.en
@@ -13,3 +15,10 @@ Chavannes1910	Le T'ai Chan: Essai de monographie d'un culte chinois	III-2-C-a-89
 Chavannes1909	Mission archéologique dans la Chine septentrionale	III-6-A-2	V-1,V-2,V-3,V-4,V-5	p1missionarcho01chavuoft
 Chavannes1902	Dix Inscriptions Chinoises de l'Asie Centrale	VIII-5-B5-f-2	V-1	dixinscriptionsc00chav,dixinscriptions00bonigoog
 Chavannes1893	La Sculpture sur Pierre en Chine au Temps des Deux Dynasties Han	III-11-C-9	V-1	in.ernet.dli.2015.530103
+#
+# 金石索 is the 1821 woodblock original in twelve 卷, scanned by CADAL from the
+# 北京大學圖書館 copy: 金索 1-6 (bronzes) then 石索 1-6 (stone). The biblio record
+# registers a 1963 Taipei reprint in four 册 with running pagination, which is a
+# different edition: a locus of the form "4: 753" belongs to that reprint and is
+# deliberately NOT resolved into these scans. See schemas/jinshisuo.md.
+Jinshisuo	金石索 (Jinshi suo)	-	-	02090574.cn@jin:1,02090575.cn@jin:2,02090576.cn@jin:3,02090577.cn@jin:4,02090578.cn@jin:5,02090579.cn@jin:6,02090580.cn@shi:1,02090581.cn@shi:2,02090582.cn@shi:3,02090583.cn@shi:4,02090584.cn@shi:5,02090585.cn@shi:6

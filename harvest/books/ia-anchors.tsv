@@ -1,0 +1,32 @@
+# Leaves located by eye and recorded by hand, for books whose scans carry no
+# usable concordance.
+#
+# WHY THIS FILE EXISTS. 金石索 is a woodblock book: its OCR is unusable (the IA
+# text for 石索 五 is noise), and the leaf number is printed in the 版心, the
+# fold, which these scans cut off. So nothing can be derived. What the book does
+# give is a heading in the right margin of the leaf where each monument begins,
+# large and legible, and those headings can be read one at a time. Each line
+# below is one such reading: a leaf someone opened, read, and wrote down.
+#
+# This is slow and it does not scale, which is the point. It is used only where
+# a concordance cannot be derived, every line is dated, and nothing is inferred
+# from a line's neighbours. The alternative considered and rejected was a linear
+# model from 卷 and 葉 to scan: one scan is one half-leaf here, so the arithmetic
+# looks plausible, but with no printed number anywhere in the scans there is
+# nothing to test it against, and an untestable model that silently sends a
+# reader to the wrong leaf is worse than no link.
+#
+# scan is the 0-based index used in the IIIF id (id$N) and in IA's own
+# /page/nN URL, which is the same number. Leaf N+1 of the scan sequence.
+#
+# `also` is the last column, semicolon-separated: names this project uses for
+# the same monument, so a record titled in the catalogue's terms finds the leaf.
+# The 1821 book writes 徂來山 where the catalogue writes 徂徠山, and the catalogue
+# titles its texts by sutra rather than by site, so without these the characters
+# alone would never meet. Each alias is a judgement by the person who read the
+# leaf, and belongs here rather than in a general variant table.
+#
+# identifier	scan	name_zh	name_en	kind	shows	verified	also
+02090584.cn	70	北齊王子椿徂來山摩崖	Culai Shan cliff inscription of Wang Zichun, Northern Qi	inscription	The heading reads 北齊王子椿徂來山摩崖 在泰安縣徂來山映佛巖, and the leaf carries the woodcut of the rubbing: 般若波羅蜜經 冠軍將軍梁父縣令王子椿. This is the print-transmission witness CLS_1 cites and quotes.	2026-11-29	徂徠山映佛巖;徂徠山摩崖;映佛巖刻經;徂來山摩崖
+02090584.cn	88	北齊尖山韋子深摩崖	Jian Shan cliff inscription of Wei Zishen, Northern Qi	inscription	The heading reads 北齊尖山韋子深摩崖, with the woodcut of the large characters 大沙門僧安與漢大丞相京兆韋賢.	2026-11-29	尖山摩崖;尖山刻經
+02090584.cn	91	崗山摩崖佛經	Gang Shan cliff sutra, third of four stones	inscription	The text names it 金石志所載崗山摩崖佛經四種之第三石.	2026-11-29	崗山摩崖;崗山刻經

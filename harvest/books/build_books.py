@@ -113,6 +113,10 @@ def main():
         w = work(it["citekey"], it["work_title"])
         w["ia_items"].append({
             "identifier": it["identifier"],
+            # A work split into parallel series names them, so the resolver can
+            # tell 石索 3 from 金索 3 instead of taking the third item.
+            "series": it.get("series", ""),
+            "vol": it.get("vol", ""),
             "details_url": it["details_url"],
             "manifest": it["manifest"],
             "canvas_url_template": it["canvas_url_template"],
@@ -127,7 +131,7 @@ def main():
         })
 
     for it in ndl_items:
-        if not it.get("embed"):
+        if not it.get("embed") and not it.get("link_only"):
             continue                      # refused upstream; never reaches the app
         w = work(it["citekey"], it["work_title"])
         w["ndl_items"].append({
@@ -140,10 +144,14 @@ def main():
             "canvases": it.get("canvases", 0),
             "doi": it.get("doi", ""),
             "item_url": it["item_url"],
-            "manifest": it["manifest"],
-            "frame_url_template": it["frame_url_template"],
-            "canvas_url_template": it["canvas_url_template"],
-            "embed": True,
+            # A link-only volume has no manifest and must never acquire one: it
+            # is the absence that keeps the app from trying to show the images.
+            "manifest": it.get("manifest") if it.get("embed") else None,
+            "frame_url_template": it.get("frame_url_template", "") if it.get("embed") else "",
+            "canvas_url_template": it.get("canvas_url_template", "") if it.get("embed") else "",
+            "embed": bool(it.get("embed")),
+            "link_only": bool(it.get("link_only")),
+            "tier": it.get("tier", ""),
             "access": it.get("access", ""),
             "rights_note": it.get("rights_note", ""),
             # Exact page anchors, and the ordered sections behind them so a page
@@ -178,16 +186,24 @@ def main():
     tb_embed = [v["toyobunko"]["shelfmark"] for w in records for v in w["volumes"]
                 if v["toyobunko"]["embed"]]
     ndl_vols = [i for w in records for i in w["ndl_items"]]
-    ndl_anchors = sum(len(i["page_map"]) for i in ndl_vols)
+    ndl_anchors = sum(len(i.get("page_map") or {}) for i in ndl_vols)
+    ndl_open = [i for i in ndl_vols if i["embed"]]
+    ndl_link = [i for i in ndl_vols if i.get("link_only")]
     ndl_plates = sum(len(i.get("plate_refs") or {}) for i in ndl_vols)
-    ndl_bad = [i["pid"] for i in ndl_vols if not i["toc_agree"]]
-    ndl_closed = [i["pid"] for i in ndl_vols if i["access"] != "PDM"]
+    ndl_bad = [i["pid"] for i in ndl_open if not i.get("toc_agree", True)]
+    # The two standing checks. An embeddable volume must be PDM, and a link-only
+    # volume must carry no manifest: between them they are what stops a closed
+    # item's images from ever being requested.
+    ndl_closed = [i["pid"] for i in ndl_open if i["access"] != "PDM"]
+    ndl_leaky = [i["pid"] for i in ndl_link if i["manifest"] or i["embed"]]
 
     payload = {
         "generated": time.strftime("%Y-%m-%d"),
         "note": ("Resolvable page references into digitised books. Toyo Bunko is "
                  "metadata and links only (embed=false, personal-use licence); "
-                 "Internet Archive is embeddable (embed=true)."),
+                 "Internet Archive is embeddable (embed=true); the NDL has both, "
+                 "PDM volumes embeddable and 図書館・個人送信対象 volumes link-only, "
+                 "the latter carrying no manifest at all."),
         "count_works": len(records),
         "count_volumes": sum(len(w["volumes"]) for w in records),
         "count_ia_items": sum(len(w["ia_items"]) for w in records),
@@ -204,8 +220,10 @@ def main():
     print(f"  resolvable plates: {tb_plates} | figures: {tb_figs} (Toyo Bunko index)")
     print(f"  embeddable: {len(embeddable)} IA items; Toyo Bunko embeddable: {len(tb_embed)} "
           f"(must be 0)")
-    print(f"  NDL: {ndl_anchors} exact page anchors | {ndl_plates} plates placed in their "
-          f"discussion | non-PDM volumes: {len(ndl_closed)} (must be 0)")
+    print(f"  NDL: {len(ndl_open)} embeddable, {len(ndl_link)} link-only | {ndl_anchors} exact "
+          f"page anchors | {ndl_plates} plates placed in their discussion")
+    print(f"  embeddable NDL volumes that are not PDM: {len(ndl_closed)} (must be 0); "
+          f"link-only volumes carrying a manifest: {len(ndl_leaky)} (must be 0)")
     if ndl_bad:
         print(f"  NDL volumes whose two tables of contents disagree: {', '.join(ndl_bad)}")
     if ia_bad:

@@ -111,12 +111,17 @@ def concordance(ident, files):
     return pages, types, len(leaves), included, ""
 
 
-def item(ident, citekey, title):
-    print(f"  {ident}")
+def item(ident, citekey, title, series="", vol=""):
+    print(f"  {ident}" + (f"  [{series} {vol}]" if series or vol else ""))
     rec = {
         "citekey": citekey,
         "work_title": title,
         "identifier": ident,
+        # A work split into parallel parts names them here, exactly as the NDL
+        # side does, so the resolver can send 石索 3 to the right volume instead
+        # of to the third item in the list.
+        "series": series,
+        "vol": vol,
         "details_url": f"https://archive.org/details/{ident}",
         "manifest": f"https://iiif.archive.org/iiif/{ident}/manifest.json",
         "canvas_url_template": f"https://iiif.archive.org/iiif/{ident}${{index}}/canvas",
@@ -206,8 +211,12 @@ def main():
         if not ids:
             continue
         print(f"{citekey}  {title}")
-        for ident in ids:
-            out.append(item(ident, citekey, title))
+        for spec in ids:
+            # "id" or "id@series:vol" — the second form for a work whose volumes
+            # are parallel parts, such as 金石索's 金索 1-6 beside 石索 1-6.
+            ident, _, part = spec.partition("@")
+            series, _, vol = part.partition(":")
+            out.append(item(ident, citekey, title, series, vol))
     payload = {
         "generated": time.strftime("%Y-%m-%d"),
         "source": "Internet Archive",

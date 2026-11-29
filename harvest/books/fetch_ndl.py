@@ -88,6 +88,16 @@ FULLTEXT = "https://dl.ndl.go.jp/api/fulltext/search"
 # Only this one may be embedded.  Anything else is a refusal, not a link.
 OPEN = "PDM"
 
+# The library states the tier in dcterms:accessRights, served by NDL Search's
+# OAI-PMH endpoint.  It is the only machine-readable statement of it: for an item
+# that is not openly served the IIIF manifest answers {"checkResult": "NG"} and
+# says nothing about why.
+OAI = ("https://ndlsearch.ndl.go.jp/api/oaipmh?verb=GetRecord&metadataPrefix=dcndl"
+       "&identifier=oai:ndlsearch.ndl.go.jp:R100000039-I{pid}")
+RIGHT_OPEN = "インターネット公開"          # anyone, anywhere
+RIGHT_SEND = "図書館・個人送信対象"        # a registered NDL user, from home
+RIGHT_INHOUSE = "国立国会図書館内限定公開"  # inside the library only
+
 
 def get(url, tries=3):
     for i in range(tries):
@@ -147,6 +157,19 @@ def bundle_id(pid):
     d = json.loads(body)
     bundles = d.get("contentsBundles") or []
     return bundles[0]["id"] if bundles else ""
+
+
+def frame_count(pid):
+    """How many images the item has, from the TOC facet API.
+
+    That endpoint answers for a restricted item, where the manifest does not, so
+    a link-only volume can still state its size.
+    """
+    body = get(TOC_FACET.format(pid=pid))
+    if not body:
+        return 0
+    bundles = (json.loads(body).get("contentsBundles") or [])
+    return len(bundles[0].get("contents") or []) if bundles else 0
 
 
 def fulltext(pid, bid, keyword):
@@ -246,13 +269,62 @@ def sections_from_lab(doc):
     return out
 
 
+def access_tier(pid):
+    """open | restricted | inhouse | unknown, in the library's own words.
+
+    An item routinely carries 国立国会図書館内限定公開 and 図書館・個人送信対象
+    together, which reads as "in-library, and eligible for transmission". The
+    transmission is what decides, because it is what a reader with an account can
+    actually open.
+    """
+    body = get(OAI.format(pid=pid))
+    rights = re.findall(r"<dcterms:accessRights>([^<]*)</dcterms:accessRights>", body or "")
+    if RIGHT_OPEN in rights:
+        return "open", rights
+    if RIGHT_SEND in rights:
+        return "restricted", rights
+    if RIGHT_INHOUSE in rights:
+        return "inhouse", rights
+    return "unknown", rights
+
+
 def harvest(seed):
     pid = seed["pid"]
     rec = dict(seed)
     body = get(MANIFEST.format(pid=pid))
-    if not body:
-        rec["access"] = "restricted"
-        rec["problem"] = "no IIIF manifest: the library does not serve this item openly"
+    # A refused item answers 200 with {"itemId": ..., "checkResult": "NG"}, so an
+    # empty body is not the only way to be told no.
+    served = False
+    if body:
+        try:
+            served = bool(json.loads(body).get("sequences"))
+        except ValueError:
+            served = False
+    if not served:
+        # No manifest means the item is not openly served. Which of the two
+        # closed tiers it is decides whether there is anything worth linking:
+        # a 個人送信 volume opens for a reader with an NDL account, and a link to
+        # its item page is a real link; an in-library-only volume is not.
+        tier, rights = access_tier(pid)
+        time.sleep(PAUSE)
+        rec["tier"] = tier
+        rec["access"] = "/".join(rights) if rights else "unknown"
+        rec["embed"] = False
+        rec["manifest"] = None
+        rec["item_url"] = ITEM_URL.format(pid=pid)
+        rec["doi"] = "10.11501/" + pid
+        if tier == "restricted":
+            rec["link_only"] = True
+            rec["canvases"] = frame_count(pid)
+            rec["rights_note"] = ("図書館・個人送信対象: readable by a registered NDL user. "
+                                  "No manifest is served, so the app links the item page "
+                                  "and embeds nothing.")
+            rec["page_map"] = {}
+            rec["sections"] = []
+            rec["plate_refs"] = {}
+        else:
+            rec["problem"] = (f"tier {tier!r}: the library serves no manifest and the item "
+                              "cannot be opened from outside")
         return rec
     man = json.loads(body)
     md = {x.get("label"): x.get("value") for x in man.get("metadata", [])}
@@ -260,7 +332,9 @@ def harvest(seed):
     canvases = len(man.get("sequences", [{}])[0].get("canvases", []))
 
     rec["access"] = access
+    rec["tier"] = "open" if access == OPEN else "other"
     rec["embed"] = access == OPEN
+    rec["link_only"] = False
     rec["ndl_title"] = str(man.get("label", ""))
     rec["canvases"] = canvases
     rec["doi"] = md.get("DOI", "") or "10.11501/" + pid
@@ -370,7 +444,10 @@ def main():
     for s in rows:
         rec = harvest(s)
         out.append(rec)
-        if not rec.get("embed"):
+        if rec.get("link_only"):
+            print(f"  {rec['pid']:>9} {rec['citekey']:<24} vol {str(rec.get('vol','')):>2} "
+                  f"| {rec.get('canvases', 0):>4} frames | LINK ONLY (図書館・個人送信対象)")
+        elif not rec.get("embed"):
             print(f"  {rec['pid']:>9} {rec['citekey']:<24} REFUSED: {rec.get('problem','')}")
         else:
             print(f"  {rec['pid']:>9} {rec['citekey']:<24} {rec['series']:<6} vol {rec['vol']:>2} "
@@ -379,26 +456,41 @@ def main():
                   f"{'' if rec['toc_agree'] else ' CONFLICT'}")
         time.sleep(PAUSE)
 
-    usable = [r for r in out if r.get("embed")]
+    # Two kinds reach the app and they are not the same thing. An embeddable
+    # volume is PDM: its images may be shown. A link-only volume is
+    # 図書館・個人送信対象: nothing of it may be shown, but its item page is a
+    # real door for a reader with an NDL account, so withholding the link would
+    # help nobody. Anything else is still refused outright.
+    embeddable = [r for r in out if r.get("embed")]
+    link_only = [r for r in out if r.get("link_only")]
+    usable = embeddable + link_only
     print("\n  plate references, from each text volume's own prose:")
-    add_plate_references(usable)
-    anchors = sum(len(r["page_map"]) for r in usable)
-    plate_refs = sum(len(r.get("plate_refs") or {}) for r in usable)
-    bad = [r["pid"] for r in usable if not r["toc_agree"]]
+    add_plate_references(embeddable)
+    anchors = sum(len(r["page_map"]) for r in embeddable)
+    plate_refs = sum(len(r.get("plate_refs") or {}) for r in embeddable)
+    bad = [r["pid"] for r in embeddable if not r["toc_agree"]]
     payload = {
         "generated": time.strftime("%Y-%m-%d"),
         "source": "National Diet Library Digital Collections",
-        "note": ("Only PDM items are kept, and those are embeddable. Page anchors are "
-                 "the library's own table of contents: section starts, nothing interpolated."),
+        "note": ("Two tiers reach the app. PDM items are embeddable and carry page "
+                 "anchors from the library's own table of contents, section starts only, "
+                 "nothing interpolated. 図書館・個人送信対象 items are link-only: no "
+                 "manifest is served, so the register holds the item page and nothing "
+                 "else, and a reader needs an NDL account to open it. Everything else is "
+                 "refused. The tier is read from dcterms:accessRights over OAI-PMH."),
         "count": len(usable),
+        "embeddable": len(embeddable),
+        "link_only": len(link_only),
         "items": usable,
         "refused": [{"pid": r["pid"], "citekey": r["citekey"], "series": r.get("series", ""),
-                     "vol": r.get("vol", ""), "problem": r.get("problem", "")}
-                    for r in out if not r.get("embed")],
+                     "vol": r.get("vol", ""), "tier": r.get("tier", ""),
+                     "problem": r.get("problem", "")}
+                    for r in out if not r.get("embed") and not r.get("link_only")],
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\n{OUT.name}: {len(usable)} usable volumes, {anchors} exact page anchors, "
-          f"{plate_refs} plates placed in their discussion, {len(payload['refused'])} refused")
+    print(f"\n{OUT.name}: {len(embeddable)} embeddable volumes, {anchors} exact page anchors, "
+          f"{plate_refs} plates placed in their discussion; {len(link_only)} link-only; "
+          f"{len(payload['refused'])} refused")
     if bad:
         print(f"  table-of-contents mismatch between the two witnesses: {', '.join(bad)}")
 
