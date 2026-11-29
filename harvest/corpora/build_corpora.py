@@ -226,6 +226,19 @@ PLACE_SUPP = {
     "徽州文物圖錄": {"section": "province", "region": "華東", "province": "安徽"},         # Huizhou
     "武當山碑刻": {"section": "site", "category": "道教名山", "site": "武當山"},           # Wudangshan
     "麥積區金石校注": {"section": "province", "region": "西北", "province": "甘肅"},       # Maiji, Tianshui
+    # 2026-11 additions from the user's bibliographic survey of 石刻 catalogues and
+    # compilations. All period-wide, so national. NOT holdings-checked: no library
+    # catalogue pass has been run on these, and only the title, editor and item count
+    # are attested (by the survey, not by a catalogue). They carry ✚ (gapfill).
+    "歷代石刻總目提要漢至五代": {"section": "national"},        # Mao Yuanming, 25,937 items
+    "新編北朝隋代墓誌所在總合目錄": {"section": "national"},    # Kajiyama, union catalogue
+    "新編唐代墓誌所在總合目錄": {"section": "national"},        # Kegasawa, union catalogue
+    "北朝墓誌全集補編": {"section": "national"},                # Qi Yuntong
+    "南北朝造像記集成": {"section": "national"},                # Wang Lianlong, 造像記
+    "南北朝墓誌集成": {"section": "national"},                  # Wang Lianlong
+    "五代十國墓誌彙編": {"section": "national"},                # Qiu Luming, Xia Jing
+    "東漢刑徒墓磚集釋及研究": {"section": "national"},          # Liu Tao, 刑徒墓磚
+    "漢魏六朝墓磚銘文輯錄校釋": {"section": "national"},        # Lin Changzhang
 }
 for r in records:
     if r["section"] != "supplement": continue
