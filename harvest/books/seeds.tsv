@@ -1,0 +1,15 @@
+# Digitised books to resolve page references against.
+# citekey        the biblio MODS ID this work is cited by (see epiwen-data/biblio)
+# work_title     for display
+# tb_shelfmark   Toyo Bunko / NII Digital Silk Road call number, or "-"
+# tb_vols        comma-separated V-n list, or "-"
+# ia_ids         comma-separated Internet Archive identifiers, or "-"
+#
+# Toyo Bunko holds 20 Chavannes volumes in all; adding one is a line here.
+# Full author list: https://dsr.nii.ac.jp/toyobunko/creator/edouard_chavannes.html.en
+#
+citekey	work_title	tb_shelfmark	tb_vols	ia_ids
+Chavannes1910	Le T'ai Chan: Essai de monographie d'un culte chinois	III-2-C-a-89	V-1	letaichanessaide00chav_0
+Chavannes1909	Mission archéologique dans la Chine septentrionale	III-6-A-2	V-1,V-2,V-3,V-4,V-5	p1missionarcho01chavuoft
+Chavannes1902	Dix Inscriptions Chinoises de l'Asie Centrale	VIII-5-B5-f-2	V-1	dixinscriptionsc00chav,dixinscriptions00bonigoog
+Chavannes1893	La Sculpture sur Pierre en Chine au Temps des Deux Dynasties Han	III-11-C-9	V-1	in.ernet.dli.2015.530103

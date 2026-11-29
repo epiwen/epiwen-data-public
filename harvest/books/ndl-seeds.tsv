@@ -1,0 +1,41 @@
+# National Diet Library Digital Collections: one line per digitised volume.
+# citekey	work_title	series	vol	pid
+# series: text (解說 / 評解) | plates (圖版 / 輯) | "" where a work has no such split.
+# Only items the library serves as PDM are listed; the harvester refuses the rest,
+# so an item that becomes restricted shows up as a failure and not as a dead link.
+#
+# 支那文化史蹟 (Tokiwa & Sekino 1939-1941): complete, 12 plate and 12 text volumes.
+# The corpus cites it as "Plates 11: 75" and "Text 11: 72"; series plus volume is
+# how that is modelled, so the citation itself needs no sub-series qualifier.
+Tokiwa_Sekino1939-1941	支那文化史蹟	plates	1	1902631
+Tokiwa_Sekino1939-1941	支那文化史蹟	plates	2	1902638
+Tokiwa_Sekino1939-1941	支那文化史蹟	plates	3	1902646
+Tokiwa_Sekino1939-1941	支那文化史蹟	plates	4	1902654
+Tokiwa_Sekino1939-1941	支那文化史蹟	plates	5	1902664
+Tokiwa_Sekino1939-1941	支那文化史蹟	plates	6	1902678
+Tokiwa_Sekino1939-1941	支那文化史蹟	plates	7	1902687
+Tokiwa_Sekino1939-1941	支那文化史蹟	plates	8	1902696
+Tokiwa_Sekino1939-1941	支那文化史蹟	plates	9	1902700
+Tokiwa_Sekino1939-1941	支那文化史蹟	plates	10	1902708
+Tokiwa_Sekino1939-1941	支那文化史蹟	plates	11	1902716
+Tokiwa_Sekino1939-1941	支那文化史蹟	plates	12	1902723
+Tokiwa_Sekino1939-1941	支那文化史蹟	text	1	1902730
+Tokiwa_Sekino1939-1941	支那文化史蹟	text	2	1902735
+Tokiwa_Sekino1939-1941	支那文化史蹟	text	3	1902741
+Tokiwa_Sekino1939-1941	支那文化史蹟	text	4	1902745
+Tokiwa_Sekino1939-1941	支那文化史蹟	text	5	1902748
+Tokiwa_Sekino1939-1941	支那文化史蹟	text	6	1902754
+Tokiwa_Sekino1939-1941	支那文化史蹟	text	7	1902757
+Tokiwa_Sekino1939-1941	支那文化史蹟	text	8	1902761
+Tokiwa_Sekino1939-1941	支那文化史蹟	text	9	1902766
+Tokiwa_Sekino1939-1941	支那文化史蹟	text	10	1902769
+Tokiwa_Sekino1939-1941	支那文化史蹟	text	11	1902772
+Tokiwa_Sekino1939-1941	支那文化史蹟	text	12	1902775
+# 支那佛教史蹟 (Sekino & Tokiwa 1925-1931): partial. Plate volume 3 and the later
+# volumes are digitised but in-library only, so they are deliberately absent.
+Sekino_Tokiwa1925_31	支那佛教史蹟	plates	1	1016524
+Sekino_Tokiwa1925_31	支那佛教史蹟	plates	2	1016531
+Sekino_Tokiwa1925_31	支那佛教史蹟	plates	4	1016534
+Sekino_Tokiwa1925_31	支那佛教史蹟	text	1	966737
+Sekino_Tokiwa1925_31	支那佛教史蹟	text	2	966738
+Sekino_Tokiwa1925_31	支那佛教史蹟	text	3	1224326
