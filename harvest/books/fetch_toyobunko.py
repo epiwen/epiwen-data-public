@@ -210,15 +210,50 @@ def page_concordance(shelf, vol):
     return maps, unnumbered, len(cells)
 
 
+# The caption index is a three-column table, not the href-plus-text grid the
+# /number/ index uses: the scan is in the link, the printed label ("Fig. 1.",
+# "Est. 12") in the next cell and the caption itself in a CAPMAIN span.
+CAPROW = re.compile(
+    r'<tr[^>]*>\s*<td[^>]*>.*?page/(\d+)\.html[^<]*</a>.*?</td>\s*'
+    r'<td[^>]*>(.*?)</td>\s*<td[^>]*>(.*?)</td>',
+    re.S | re.I)
+
+
+def label_value(key):
+    """The number a printed label stands for, Roman or Arabic, or None."""
+    base = re.split(r"[-]", key)[0].replace("bis", "").strip()
+    if base.isdigit():
+        return int(base)
+    if base and all(c in "IVXLCDM" for c in base.upper()):
+        m = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+        total = prev = 0
+        for ch in reversed(base.upper()):
+            v = m.get(ch, 0)
+            total += -v if v < prev else v
+            prev = max(prev, v)
+        return total or None
+    return None
+
+
 def captions(shelf, vol):
+    """{scan: {label, text}} from the caption index.
+
+    Worth more than its name suggests: for Le T'ai Chan the index labels 107
+    figures where the printed-page grid labels 11, so the figure concordance
+    comes mostly from here.
+    """
     html = get(f"{BASE}/{shelf}/{vol}/caption/")
     if not html:
         return {}
     out = {}
-    for scan, text in CELL.findall(html):
-        t = strip_tags(text)
-        if t and t not in ("@", "-"):
-            out[str(int(scan))] = t
+    for scan, label, text in CAPROW.findall(html):
+        # The cell leads with a bracketed kind, "[Figure]" or "[Photo]" or
+        # "[Map]", before the printed label.
+        lab = re.sub(r"^\s*\[[^\]]*\]\s*", "", strip_tags(label)).strip()
+        txt = strip_tags(text).strip()
+        if not lab and not txt:
+            continue
+        out[str(int(scan))] = {"label": lab, "text": txt}
     return out
 
 
@@ -294,6 +329,31 @@ def volume(shelf, vol):
     time.sleep(PAUSE)
 
     rec["captions"] = captions(shelf, vol)
+    # Fold the caption index's labels into the concordances, but only where the
+    # printed-page grid is silent about that NUMBER, not merely about that
+    # spelling.  The two indexes can count differently: in La Sculpture sur
+    # Pierre the grid's "Est. 7" is scan 160 while the captions' "PLANCHE VII"
+    # is scan 164, and they drift by four from plate 7 on.  Two series, not two
+    # spellings of one, so a caption that would contradict the grid is kept out
+    # of the map and reported.
+    added, clash = 0, []
+    for scan, cap in sorted(rec["captions"].items(), key=lambda kv: int(kv[0])):
+        kind, key = classify(cap["label"].rstrip("."))
+        if not key:
+            continue
+        m = rec.setdefault(kind + "_map", {})
+        if key in m:
+            continue
+        want = label_value(key)
+        taken = {k: v for k, v in m.items() if want is not None and label_value(k) == want}
+        if taken:
+            if int(scan) not in taken.values():
+                clash.append({"label": key, "caption_scan": int(scan), "grid": taken})
+            continue
+        m[key] = int(scan)
+        added += 1
+    rec["caption_map_added"] = added
+    rec["caption_grid_clashes"] = clash
     time.sleep(PAUSE)
 
     figs, regions = figure_scans(shelf, vol)
