@@ -89,6 +89,13 @@ Tokiwa OCR, carrying `src: "anchor"` and the date they were read, so the app can
 woodcut witness next to the photographs and still say which is which. In the record panel
 they are badged **read by hand** rather than inferred.
 
+**Finding them in the app.** Three ways, described on the About page: a citation resolves by
+itself; *What these volumes document* on the Digitised Books page searches the index by name,
+with a **read by hand** filter that lists the anchors as a set when the query is left empty;
+and a record shows *In the digitised surveys* under its bibliography when its title meets a
+name in the index. The anchors' `also` column is what makes the third work here, since the
+catalogue titles these texts by sutra and the book by site.
+
 ## The edition trap, and the guard against it
 
 The bibliography registers `Jinshisuo` as **台北 德志出版社 1963, four 册, a reprint of the
