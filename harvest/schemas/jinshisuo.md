@@ -67,31 +67,43 @@ the wrong leaf is worse than no link.
 **The volume**, always, and **single leaves read by hand**, in `ia-anchors.tsv`.
 
 Each entry of 石索 opens with its heading in the right margin of the leaf, cut large and
-legible. Those can be read one leaf at a time, and **石索 五 has now been read in full**:
-all 185 leaves, not a sample. The right quarter of every leaf was fetched through the IIIF
-image API and laid out as fourteen contact sheets; the 51 leaves that showed a heading were
-fetched again, larger, and read a second time; five that were still unclear were fetched
-whole. That yields **49 anchors**, which between them are the volume's table of contents,
-something the book itself does not print.
+legible. Those can be read one leaf at a time, and four volumes have now been read that way,
+exhaustively rather than by sampling: **96 anchors**, which between them are those volumes'
+tables of contents, something the book itself does not print.
 
-| leaves | what they cover |
-|---|---|
-| 10–20 | Jin and Liang: the Duke Tai tablet, Lu Ji's Mount Qin chant, the Xiao pillar |
-| 22–43 | the Zheng Daozhao group at 雲峯山 and 大基山, nine entries, three of them marked 新出 |
-| 45–74 | Eastern Wei and Northern Qi: 洪寶造像, 張景暉造像, 鄭述祖, the 隴東王感孝頌, **徂來山摩崖 and 徂來山摩崖二**, the 臨淮王像碑 |
-| 88–94 | **尖山韋子深摩崖**, **北周大象岡山摩崖**, **尖山大佛頂摩崖**, and the Sui stele for Cao Zhi |
-| 102–139 | Sui, Tang and Later Zhou: 舍利塔下銘, 嶧陽山摩崖二種, 普樂寺造像, 季桓子古井記, 李陽冰, 元結, 韓詩外傳殘石, 醉翁亭記 |
-| 150–174 | Song, Jin and Yuan: 穆氏墓表, 蒼巖詩, the 曲阜 group (杏壇二字碑, 闕里行教圖, 杏壇小影), 王荆公詩, 太白酒樓記 |
+| volume | read | entries |
+|---|---|---|
+| 石索 二 | all 194 leaves | **28, the Han steles** |
+| 石索 三 | all 181 leaves | 1: the whole volume is the Wu family shrine, its plates numbered rather than named |
+| 石索 四 | leaves 1 to 115 | 18, Han down to the 魏 boundary at leaf 111 |
+| 石索 五 | all 185 leaves | 49, Northern Wei to Yuan |
 
-The five that matter most to this project:
+石索 一 was mapped and left alone: 石鼓文, the Qin carvings and numbered pictorial stones,
+with no Han stele in it. 石索 六 is roof tiles and bricks.
+
+### The Han steles, and what the catalogue already holds
+
+石索 二 is the Han stele volume and 石索 四 carries the rest. Fifteen of the register's
+inscriptions now reach a leaf read by hand, among them 魯相韓勑造孔廟禮器碑 (石索 二 leaf 64),
+乙瑛碑 (leaf 56), 孔宙碑 (leaf 80), 史晨碑 front and back (leaves 96 and 102), 魯峻碑 (145),
+衡方碑 (165), 婁壽碑 (175), 西狹頌 (119), 成陽靈臺碑 (133), 華山廟碑 (155), 夏承碑 (107),
+嵩山太室神道石闕銘 (10), 張遷碑 (石索 四 leaf 60), 州輔碑 (101) and 魯相謁孔廟殘碑 (105).
+
+For a stele the surveys also photograph, the index now shows all three at once: 孔宙碑 gives
+the 1939 plate, the text volume's discussion of it, and the 1821 woodcut.
+
+### The five that matter to the stone-sutra sites
 
 | leaf | heading | what the leaf shows |
 |---|---|---|
-| scan 70 | 北齊王子椿徂來山摩崖 | the woodcut of the rubbing: 般若波羅蜜經 冠軍將軍梁父縣令王子椿, which is CLS 2 and 3 |
-| scan 72 | 徂來山摩崖二 | the second Culai Shan piece, on its own leaf |
-| scan 88 | 北齊尖山韋子深摩崖 | the large characters 大沙門僧安與漢大丞相京兆韋賢 |
-| scan 90 | 北周大象岡山摩崖 | the woodcut dated 大象二年七月三[日], naming 比丘惠暉, 比丘尼法會, 比丘道成 and 苑主鄭思祖; the note places the stone on 岡山 north of 鄒縣城 |
-| scan 92 | 尖山大佛頂摩崖 | 大空王佛 in characters three 尺 across, which local people call 大佛頂 |
+| 石索 五 scan 70 | 北齊王子椿徂來山摩崖 | the woodcut of the rubbing: 般若波羅蜜經 冠軍將軍梁父縣令王子椿, which is CLS 2 and 3 |
+| 石索 五 scan 72 | 徂來山摩崖二 | the second Culai Shan piece, on its own leaf |
+| 石索 五 scan 88 | 北齊尖山韋子深摩崖 | the large characters 大沙門僧安與漢大丞相京兆韋賢 |
+| 石索 五 scan 90 | 北周大象岡山摩崖 | the woodcut dated 大象二年七月三[日], naming 比丘惠暉, 比丘尼法會, 比丘道成 and 苑主鄭思祖 |
+| 石索 五 scan 92 | 尖山大佛頂摩崖 | 大空王佛 in characters three 尺 across, which local people call 大佛頂 |
+
+鐵山, 葛山 and 水牛山 are **not** in 石索 五. Of the four mountains the Fengs give only
+尖山 and 岡山. That is a finding, not a gap in the sweep.
 
 Scan 91, which an earlier pass had recorded as the 崗山 anchor, is the **continuation** of the
 岡山 entry rather than its start. The exhaustive sweep found the heading at scan 90, and both
@@ -100,16 +112,27 @@ leaves are now recorded for what they are.
 `scan` is the 0-based index used both in the IIIF id (`<id>$N`) and in IA's own
 `/page/nN` reader URL. Leaf N+1 of the sequence.
 
-### The one blind spot
+### Method, including what failed
 
-An entry's first column is its rightmost, so a heading always falls in the margin this sweep
-read. A heading would be missed only if a new entry began partway down a leaf whose top still
-carried the previous entry's text. Nothing of the kind appears in 石索 五, where every entry
-starts on its own leaf, but a sweep of the margin cannot prove the absence.
+Every leaf's right margin was fetched through the IIIF image API and laid out as contact
+sheets; every leaf that showed a heading was fetched again, larger, and read a second time;
+the few still unclear were fetched whole.
 
-Two readings remain uncertain and say so in the file rather than being tidied up: the second
-character of 隋[?]魏曹子建碑 (scan 94), which may be 刻, and the seventh of
-唐普樂寺僧九宅等造像石刻 (scan 110), which may be 寶.
+Deciding by eye which leaves carry a heading is the weak link in that, so it was measured
+instead: a heading is cut large and continuation prose small, which should show as the
+horizontal run-length of ink in the margin. **It does not.** The woodcut facsimiles of the
+rubbings are solid black and produce runs as long as any large character, so headings scored
+5 to 15 and continuations 5 to 19, with no separation at all. The detector was dropped and
+the spotting stayed visual, at twice the magnification.
+
+An entry's first column is its rightmost, so a heading always falls in the margin the sweep
+reads. One would be missed only if a new entry began partway down a leaf whose top still
+carried the previous entry's text. Nothing of the kind appears in these volumes, but a margin
+sweep cannot prove the absence.
+
+Four readings remain uncertain and say so in the file rather than being tidied up: the fourth
+character of 漢永元[?]閣石刻, the third of 漢金[?]闕, the second of 隋[?]魏曹子建碑 and the
+seventh of 唐普樂寺僧九宅等造像石刻.
 
 These anchors go into `book-entities.json` beside the names read out of the Sekino and
 Tokiwa OCR, carrying `src: "anchor"` and the date they were read, so the app can show the
