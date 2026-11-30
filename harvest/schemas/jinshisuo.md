@@ -38,7 +38,7 @@ register marks these `embed: true` like the other IA items.
 
 ## The concordance, and why there is none
 
-Three routes were tried.
+Four routes were tried, and the fourth is somebody else's OCR, which does exist.
 
 **1. OCR.** IA ran tesseract over it. The result for 石索 五 is noise: the first leaf comes
 back as `果 《ww 攻 全 况 可 Wo 是 人 p 路 瘦 严 起`. Woodblock-cut running script in vertical
@@ -52,6 +52,43 @@ wording for Google and DLI scans, and the volumes are registered with no page ma
 **3. The printed leaf number.** A Chinese woodblock book numbers its leaves in the 版心,
 the centre fold. These scans are one half-leaf each, and the fold is at the cut edge: the
 number is not in the image. There is nothing to read.
+
+**4. Someone else's OCR, which does exist and is good.** The NDL's 次世代デジタルライブラリー
+holds the whole book as twelve items, 2599834 to 2599845 for 卷 [1] to [12], that is 金索 一
+to 六 and then 石索 一 to 六, printed from the 道光元年 blocks on the 雙桐書屋 board with a
+道光16 colophon. It serves real OCR: one text file and one JSON of column boxes per frame,
+a whole volume in one zip at `lab.ndl.go.jp/dl/api/book/fulltext/<id>`. The volume
+assignment was checked against content rather than assumed: [8] carries 褒斜道, 乙瑛, 孔宙,
+史晨 and 西狹頌, so it is 石索 二; [10] carries 武氏, 張遷 and 山陽麐鳳, so it is 石索 四.
+
+It is incomparably better than IA's. For 石索 四 it yields 15,196 characters that can be
+read, against IA's 29,094 characters of noise in which not one of our 33 names occurs. It
+also confirmed a reading taken by hand: the note beside 漢麃麟碑 comes back as
+本名麒麟鳳皇碑洪氏失去鳳皇一紙止存麒麟.
+
+And it still does not give the table of contents. Measured against the hand-read list by
+the longest run of four characters or more, folding the 新字体 this OCR produces (畫 to 画,
+禪 to 禅, 麐 to 麟):
+
+| volume | anchors | OCR frames | names present | absent |
+| --- | --- | --- | --- | --- |
+| 石索 四 | 33 | 89 | 22 | 11 |
+| 石索 二 | 28 | 103 | 13 | 15 |
+
+The absences are not random. What drops out is largely what the narrow band also missed:
+headings set horizontally across a plate (黃初石刻, 吳天璽紀功碣) and short ones (漢殘碑,
+石獸膊題字). Perhaps 170 characters come back from a frame, so a plate page is read only in
+part. The positives are leads worth following; the silences prove nothing.
+
+### The affine frame model, refuted a second time
+
+NDL scanned by opening, not by half-leaf: 89 frames against our 171 leaves, 103 against our
+194. On 石索 四 `leaf = 2·frame − 4` holds for all sixteen clean hits, which looks exactly
+like a concordance. On 石索 二 it holds for 8 of 28, and the error grows with the leaf: leaf
+145 predicts frame 74.5 while the name sits on 77, leaf 191 predicts 97.5 while it sits on
+100. The NDL copy carries frames ours does not, so the offset accumulates. This is the same
+shape as the rejected NDL page model, which fitted volume 12 and failed in ten of twelve. A
+model that fits one volume of a set is not a model.
 
 ### The model that was not shipped
 
