@@ -67,22 +67,49 @@ the wrong leaf is worse than no link.
 **The volume**, always, and **single leaves read by hand**, in `ia-anchors.tsv`.
 
 Each entry of 石索 opens with its heading in the right margin of the leaf, cut large and
-legible. Those can be read one leaf at a time, and three were, for the sites this project
-is built on:
+legible. Those can be read one leaf at a time, and **石索 五 has now been read in full**:
+all 185 leaves, not a sample. The right quarter of every leaf was fetched through the IIIF
+image API and laid out as fourteen contact sheets; the 51 leaves that showed a heading were
+fetched again, larger, and read a second time; five that were still unclear were fetched
+whole. That yields **49 anchors**, which between them are the volume's table of contents,
+something the book itself does not print.
+
+| leaves | what they cover |
+|---|---|
+| 10–20 | Jin and Liang: the Duke Tai tablet, Lu Ji's Mount Qin chant, the Xiao pillar |
+| 22–43 | the Zheng Daozhao group at 雲峯山 and 大基山, nine entries, three of them marked 新出 |
+| 45–74 | Eastern Wei and Northern Qi: 洪寶造像, 張景暉造像, 鄭述祖, the 隴東王感孝頌, **徂來山摩崖 and 徂來山摩崖二**, the 臨淮王像碑 |
+| 88–94 | **尖山韋子深摩崖**, **北周大象岡山摩崖**, **尖山大佛頂摩崖**, and the Sui stele for Cao Zhi |
+| 102–139 | Sui, Tang and Later Zhou: 舍利塔下銘, 嶧陽山摩崖二種, 普樂寺造像, 季桓子古井記, 李陽冰, 元結, 韓詩外傳殘石, 醉翁亭記 |
+| 150–174 | Song, Jin and Yuan: 穆氏墓表, 蒼巖詩, the 曲阜 group (杏壇二字碑, 闕里行教圖, 杏壇小影), 王荆公詩, 太白酒樓記 |
+
+The five that matter most to this project:
 
 | leaf | heading | what the leaf shows |
 |---|---|---|
-| `02090584.cn` scan 70 | 北齊王子椿徂來山摩崖 | the woodcut of the rubbing: 般若波羅蜜經 冠軍將軍梁父縣令王子椿, which is CLS 2 and 3 |
-| `02090584.cn` scan 88 | 北齊尖山韋子深摩崖 | the large characters 大沙門僧安與漢大丞相京兆韋賢 |
-| `02090584.cn` scan 91 | 崗山摩崖佛經 | named in the text as 金石志所載崗山摩崖佛經四種之第三石 |
+| scan 70 | 北齊王子椿徂來山摩崖 | the woodcut of the rubbing: 般若波羅蜜經 冠軍將軍梁父縣令王子椿, which is CLS 2 and 3 |
+| scan 72 | 徂來山摩崖二 | the second Culai Shan piece, on its own leaf |
+| scan 88 | 北齊尖山韋子深摩崖 | the large characters 大沙門僧安與漢大丞相京兆韋賢 |
+| scan 90 | 北周大象岡山摩崖 | the woodcut dated 大象二年七月三[日], naming 比丘惠暉, 比丘尼法會, 比丘道成 and 苑主鄭思祖; the note places the stone on 岡山 north of 鄒縣城 |
+| scan 92 | 尖山大佛頂摩崖 | 大空王佛 in characters three 尺 across, which local people call 大佛頂 |
 
-Leaf 70 was found by reading the right margin of every third leaf of 石索 五 across the
-Northern Qi range, after bracketing the volume by dynasty: 鄭道昭's 雲峰山 group runs to
-leaf 46, the first Northern Qi date (天保五年, 554) appears at leaf 52, and the Sui material
-begins at leaf 94. Its heading is the sentence CLS_1 quotes verbatim.
+Scan 91, which an earlier pass had recorded as the 崗山 anchor, is the **continuation** of the
+岡山 entry rather than its start. The exhaustive sweep found the heading at scan 90, and both
+leaves are now recorded for what they are.
 
 `scan` is the 0-based index used both in the IIIF id (`<id>$N`) and in IA's own
 `/page/nN` reader URL. Leaf N+1 of the sequence.
+
+### The one blind spot
+
+An entry's first column is its rightmost, so a heading always falls in the margin this sweep
+read. A heading would be missed only if a new entry began partway down a leaf whose top still
+carried the previous entry's text. Nothing of the kind appears in 石索 五, where every entry
+starts on its own leaf, but a sweep of the margin cannot prove the absence.
+
+Two readings remain uncertain and say so in the file rather than being tidied up: the second
+character of 隋[?]魏曹子建碑 (scan 94), which may be 刻, and the seventh of
+唐普樂寺僧九宅等造像石刻 (scan 110), which may be 寶.
 
 These anchors go into `book-entities.json` beside the names read out of the Sekino and
 Tokiwa OCR, carrying `src: "anchor"` and the date they were read, so the app can show the

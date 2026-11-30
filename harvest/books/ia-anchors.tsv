@@ -16,17 +16,77 @@
 # nothing to test it against, and an untestable model that silently sends a
 # reader to the wrong leaf is worse than no link.
 #
+# HOW 石索 五 WAS READ, 2026-11-30. Exhaustively, not by sampling. The right 25%
+# of all 185 leaves was fetched through the IIIF image API, laid out as fourteen
+# contact sheets, and read; the 51 leaves that showed a heading were fetched
+# again, larger, and read a second time; five that were still unclear were
+# fetched whole. Two readings of every line, in other words, and the handful
+# that remain uncertain say so in the `shows` column rather than being tidied up.
+#
+# ITS ONE BLIND SPOT. An entry's first column is its rightmost, so a heading is
+# always in the margin this sweep read. A heading would be missed only if a new
+# entry began partway down a leaf whose top still carried the previous entry's
+# text. Nothing of the kind was seen in 石索 五, where every entry starts on its
+# own leaf, but the sweep cannot prove the absence.
+#
 # scan is the 0-based index used in the IIIF id (id$N) and in IA's own
 # /page/nN URL, which is the same number. Leaf N+1 of the scan sequence.
 #
 # `also` is the last column, semicolon-separated: names this project uses for
 # the same monument, so a record titled in the catalogue's terms finds the leaf.
-# The 1821 book writes 徂來山 where the catalogue writes 徂徠山, and the catalogue
-# titles its texts by sutra rather than by site, so without these the characters
+# The 1821 book writes 徂來山 where the catalogue writes 徂徠山, 岡山 where the
+# catalogue writes 崗山, and 雲峯 where modern writing has 雲峰; and the catalogue
+# titles its texts by sutra rather than by site. Without these the characters
 # alone would never meet. Each alias is a judgement by the person who read the
 # leaf, and belongs here rather than in a general variant table.
 #
 # identifier	scan	name_zh	name_en	kind	shows	verified	also
-02090584.cn	70	北齊王子椿徂來山摩崖	Culai Shan cliff inscription of Wang Zichun, Northern Qi	inscription	The heading reads 北齊王子椿徂來山摩崖 在泰安縣徂來山映佛巖, and the leaf carries the woodcut of the rubbing: 般若波羅蜜經 冠軍將軍梁父縣令王子椿. This is the print-transmission witness CLS_1 cites and quotes.	2026-11-29	徂徠山映佛巖;徂徠山摩崖;映佛巖刻經;徂來山摩崖
-02090584.cn	88	北齊尖山韋子深摩崖	Jian Shan cliff inscription of Wei Zishen, Northern Qi	inscription	The heading reads 北齊尖山韋子深摩崖, with the woodcut of the large characters 大沙門僧安與漢大丞相京兆韋賢.	2026-11-29	尖山摩崖;尖山刻經
-02090584.cn	91	崗山摩崖佛經	Gang Shan cliff sutra, third of four stones	inscription	The text names it 金石志所載崗山摩崖佛經四種之第三石.	2026-11-29	崗山摩崖;崗山刻經
+02090584.cn	10	晉汲縣齊太公表	Jin stele for the Duke Tai of Qi, Ji county	inscription	The heading reads 晉汲縣齊太公表, followed by the measurements. The first entry of 石索 五; the leaves before it finish an entry carried over from the preceding volume.	2026-11-30	
+02090584.cn	16	晉劉府君墓版	Jin tomb tablet of Lord Liu	inscription	The heading reads 晉劉府君墓版, with 石高今尺一尺八寸 … 行十字 and the holder's name.	2026-11-30	
+02090584.cn	18	晉陸機秦山吟石刻	Jin stone carving of Lu Ji's Mount Qin chant	inscription	The heading reads 晉陸機秦山吟石刻, located at the 環咏亭 of the 岱廟.	2026-11-30	泰山吟;陸機泰山吟
+02090584.cn	20	梁蕭侍中神道石柱題額	Liang spirit-road pillar title of the Attendant-in-ordinary Xiao	inscription	The heading reads 梁蕭侍中神道石柱題額, outside the 朝陽門 of Jiangning prefecture.	2026-11-30	
+02090584.cn	22	北魏雲峯山鄭道昭題字	Northern Wei inscribed characters of Zheng Daozhao at Yunfeng Shan	inscription	The heading reads 北魏雲峯山鄭道昭題字, at 掖縣. The first of the Yunfeng Shan run.	2026-11-30	雲峰山題字;鄭道昭雲峰山題字
+02090584.cn	24	雲峯題字三	Yunfeng inscribed characters, three	inscription	The heading reads 雲峯題字三, with the woodcut; thirteen characters on the east peak.	2026-11-30	雲峰題字三;雲峰山題字三
+02090584.cn	26	雲峯題字五	Yunfeng inscribed characters, five	inscription	The heading reads 雲峯題字五 新出, eight characters on the south face of the middle peak.	2026-11-30	雲峰題字五;雲峰山題字五
+02090584.cn	27	雲峯題字六	Yunfeng inscribed characters, six	inscription	The heading reads 雲峯題字六 新出.	2026-11-30	雲峰題字六;雲峰山題字六
+02090584.cn	30	雲峯山鄭道昭飛仙詩石刻	Zheng Daozhao's flying-immortal poem carved at Yunfeng Shan	inscription	The heading reads 雲峯山鄭道昭飛仙詩石刻 新出.	2026-11-30	雲峰山飛仙詩;鄭道昭飛仙詩
+02090584.cn	32	北魏大基山鄭道昭詩刻	Northern Wei poem of Zheng Daozhao carved at Daji Shan	inscription	The heading reads 北魏大基山鄭道昭詩刻, 石高八尺廣六尺, twenty 里 east of 掖縣.	2026-11-30	大基山詩刻;鄭道昭大基山詩
+02090584.cn	36	大基山鄭道昭銘告題字	Zheng Daozhao's inscribed proclamation at Daji Shan	inscription	The heading reads 大基山鄭道昭銘告題字.	2026-11-30	大基山銘告
+02090584.cn	38	大基山中明壇鄭道昭題字	Zheng Daozhao's characters at the Zhongming altar, Daji Shan	inscription	The heading reads 大基山中明壇鄭道昭題字.	2026-11-30	中明壇題字
+02090584.cn	39	大基山石人題字	Inscribed characters on the stone figure at Daji Shan	inscription	The heading reads 大基山石人題字, beside the woodcut of the figure.	2026-11-30	大基山石人
+02090584.cn	40	大基山中明岫鄭道昭題字一	Zheng Daozhao at the Zhongming grotto, Daji Shan, one	inscription	The heading reads 大基山中明岫鄭道昭題字一, with 以下三種新出 金石志未載: the three that follow were newly found and are absent from the 金石志.	2026-11-30	中明岫題字一
+02090584.cn	41	中明岫題字二	Zhongming grotto inscribed characters, two	inscription	The heading reads 中明岫題字二.	2026-11-30	大基山中明岫題字二
+02090584.cn	42	中明岫題字三	Zhongming grotto inscribed characters, three	inscription	The heading reads 中明岫題字三.	2026-11-30	大基山中明岫題字三
+02090584.cn	43	鄭道昭觀海島詩石刻	Zheng Daozhao's poem on viewing the sea islands	inscription	The heading reads 鄭道昭觀海島詩石刻, on the west peak of Yunfeng Shan.	2026-11-30	觀海島詩;雲峰山觀海島詩
+02090584.cn	45	東魏天平僧洪寶造像銘	Eastern Wei votive image inscription of the monk Hongbao, Tianping era	inscription	The heading reads 東魏天平僧洪寶造像銘, in Henan.	2026-11-30	
+02090584.cn	47	北齊天保張景暉造像碑	Northern Qi votive image stele of Zhang Jinghui, Tianbao era	inscription	The heading reads 北齊天保張景暉造像碑, with the woodcut dated 大齊天保五年歲次甲戌七月. The prose further on places it at 平昌寺, thirty-five 里 north of 益都縣.	2026-11-30	張景暉造像
+02090584.cn	59	北齊鄭述祖大基山石人題字	Northern Qi characters of Zheng Shuzu on the stone figure at Daji Shan	inscription	The heading reads 北齊鄭述祖大基山石人題字.	2026-11-30	鄭述祖大基山石人題字
+02090584.cn	63	北齊隴東王感孝頌	Northern Qi eulogy of the Prince of Longdong on moving filial piety	inscription	The heading reads 北齊隴東王感孝頌, thirty-five columns of seventeen characters, at 安堂山, sixty 里 north-west of 肥城縣 in Tai'an prefecture.	2026-11-30	隴東王感孝頌;感孝頌
+02090584.cn	70	北齊王子椿徂來山摩崖	Culai Shan cliff inscription of Wang Zichun, Northern Qi	inscription	The heading reads 北齊王子椿徂來山摩崖 在泰安縣徂來山映佛巖, and the leaf carries the woodcut of the rubbing: 般若波羅蜜經 冠軍將軍梁父縣令王子椿. This is the print-transmission witness CLS_1 cites and quotes.	2026-11-30	徂徠山映佛巖;徂徠山摩崖;映佛巖刻經;徂來山摩崖
+02090584.cn	72	徂來山摩崖二	Culai Shan cliff inscription, two	inscription	The heading reads 徂來山摩崖二: the second Culai Shan piece the book gives, on its own leaf after the first.	2026-11-30	徂徠山摩崖二;映佛巖摩崖二;徂徠山映佛巖二
+02090584.cn	74	北齊臨淮王像碑	Northern Qi image stele of the Prince of Linhuai	inscription	The heading reads 北齊臨淮王像碑, twenty-nine columns of eighteen characters, at the 文昌祠 by the 瀑水橋 north-west of Qingzhou.	2026-11-30	臨淮王像碑
+02090584.cn	88	北齊尖山韋子深摩崖	Jian Shan cliff inscription of Wei Zishen, Northern Qi	inscription	The heading reads 北齊尖山韋子深摩崖, with the woodcut of the large characters 大沙門僧安與漢大丞相京兆韋賢.	2026-11-30	尖山摩崖;尖山刻經
+02090584.cn	90	北周大象岡山摩崖	Gang Shan cliff inscription, Northern Zhou Daxiang era	inscription	The heading reads 北周 大象 岡山摩崖 and the leaf carries the woodcut dated 大象二年七月三[日] naming 比丘惠暉, 比丘尼法會, 比丘道成, 僧普… and 苑主鄭思祖. The note below places the stone on 岡山 north of 鄒縣城 and says the Buddha names carved below are not transcribed. This is the entry's opening leaf.	2026-11-30	崗山摩崖;崗山刻經;崗山摩崖佛經;岡山刻經
+02090584.cn	91	岡山摩崖佛經第三石	Gang Shan cliff sutra, the third of four stones	inscription	Continuation of the 岡山 entry. The text names it 金石志所載崗山摩崖佛經四種之第三石.	2026-11-30	崗山摩崖佛經;崗山第三石
+02090584.cn	92	尖山大佛頂摩崖	Jian Shan Great Buddha-crown cliff inscription	inscription	The heading reads 尖山大佛頂摩崖; the note gives 大空王佛 in characters three 尺 across, which local people call 大佛頂.	2026-11-30	大佛頂摩崖;尖山大佛頂;大空王佛
+02090584.cn	94	隋剌魏曹子建碑	Sui stele for Cao Zhi of Wei	inscription	The heading reads 隋[?]魏曹子建碑; the second character is indistinct and may be 刻. The woodcut opens 君諱植字子建, and the note places it at 魚山 in 東阿縣.	2026-11-30	曹植碑;曹子建碑;陳思王碑;魏曹子建碑
+02090584.cn	102	舍利塔下銘	Inscription beneath the relic pagoda	inscription	The heading reads 舍利塔下銘, a Sui 仁壽 era relic deposit.	2026-11-30	舍利塔銘
+02090584.cn	104	嶧陽山摩崖二種	Yiyang Shan cliff inscriptions, two kinds	inscription	The heading reads 嶧陽山摩崖二種, the mountain thirty 里 south-west of 滋陽縣.	2026-11-30	嶧山摩崖;嶧陽山摩崖
+02090584.cn	108	周展安造像石刻	Northern Zhou votive image carving of Zhan An	inscription	The heading reads 周展安造像石刻, in 滋陽縣, with the woodcut dated 大周展安三[年]歲次壬….	2026-11-30	展安造像
+02090584.cn	110	唐普樂寺僧九宅等造像石刻	Tang votive image carving by the monk Jiuzhai and others of Pule monastery	inscription	Read off the title band above the woodcut, right to left: 唐普樂寺僧九宅等造像石刻; the seventh character is indistinct and may be 寶. The woodcut is dated 大唐先天二年九月十二日.	2026-11-30	普樂寺造像
+02090584.cn	112	唐費縣季桓子古井記	Tang record of the old well of Ji Huanzi, Fei county	inscription	The heading reads 唐費縣季桓子古井記 在費縣, with the woodcut dated 天寶九載冬十月.	2026-11-30	
+02090584.cn	114	唐李陽冰城隍廟碑	Tang city-god temple stele written by Li Yangbing	inscription	The heading reads 唐李陽冰城隍廟碑, at 縉雲縣 in Chuzhou, Zhejiang.	2026-11-30	李陽冰城隍廟碑
+02090584.cn	116	唐元次山峿臺銘石刻	Tang Wutai inscription of Yuan Cishan	inscription	The heading reads 唐元次山峿臺銘石刻, at 祁陽縣 in Yongzhou, Hunan.	2026-11-30	峿臺銘;元結峿臺銘
+02090584.cn	121	唐龔邱縣庚公德政頌	Tang eulogy on the good governance of Lord Geng, Gongqiu county	inscription	The heading reads 唐龔邱縣庚公德政頌, about ninety-four columns of thirty characters, dated 大歷五年 on the right of the stele.	2026-11-30	
+02090584.cn	133	唐韓詩外傳殘石	Tang fragment of the Han shi waizhuan	inscription	The heading reads 唐韓詩外傳殘石, in the 室山堂 of the Niu family at 滋陽縣.	2026-11-30	韓詩外傳殘石
+02090584.cn	135	後周廣順摩崖四字	Later Zhou Guangshun era cliff inscription, four characters	inscription	The heading reads 後周廣順摩崖四字, at 晉陽山 慈雲寺 in Yizhou.	2026-11-30	
+02090584.cn	137	宋盧縣悦性亭銘	Song inscription of the Yuexing pavilion, Lu county	inscription	The heading reads 宋盧縣悦性亭銘, thirteen columns, at 陽穀縣.	2026-11-30	
+02090584.cn	139	宋蘇唐卿書歐陽公醉翁亭記	Song Zuiweng pavilion record written by Su Tangqing	inscription	The heading reads 宋蘇唐卿書歐陽公醉翁亭記, at the prefectural gate of 費縣. The seal-script text runs over the following leaves.	2026-11-30	醉翁亭記
+02090584.cn	150	宋穆氏墓表	Song grave tablet of the Mu family	inscription	The heading reads 宋穆氏墓表; the grave is at 女郎山 in 章邱縣 and the stone has been moved to the 文昌祠.	2026-11-30	
+02090584.cn	160	宋朱濟道蒼巖詩石刻	Song Cangyan poem of Zhu Jidao, carved	inscription	The heading reads 宋朱濟道蒼巖詩石刻.	2026-11-30	蒼巖詩
+02090584.cn	162	金黨懷英書杏壇二字碑	Jin stele of the two characters Xingtan written by Dang Huaiying	inscription	The heading reads 金黨懷英書杏壇二字碑, in the 聖廟 at 曲阜.	2026-11-30	杏壇碑;黨懷英杏壇
+02090584.cn	164	金刻顧愷之畫闕里行教圖	Jin carving of Gu Kaizhi's picture of the teaching at Queli	inscription	The heading reads 金刻顧愷之畫闕里行教圖, in the 聖廟 at 曲阜.	2026-11-30	闕里行教圖
+02090584.cn	166	金刻吳道子畫杏壇小影	Jin carving of Wu Daozi's small portrait at the Apricot Altar	inscription	The heading reads 金刻吳道子畫杏壇小影, in the 聖蹟堂 of the 孔廟 at 曲阜.	2026-11-30	杏壇小影;吳道子杏壇小影
+02090584.cn	168	杏壇小影二	Apricot Altar small portrait, two	inscription	The heading reads 杏壇小影二, in the 聖蹟堂.	2026-11-30	杏壇小影二
+02090584.cn	170	金黨懷英書王荆公詩石刻	Jin carving of Wang Anshi's poems written by Dang Huaiying	inscription	The heading reads 金黨懷英書王荆公詩石刻; 其二, 其三 and 其四 follow on the next three leaves.	2026-11-30	王荆公詩石刻
+02090584.cn	174	元楊桓書太白酒樓記	Yuan record of the Taibai wine tower written by Yang Huan	inscription	The heading reads 元楊桓書太白酒樓記, a four-sided block behind the 太白樓 at 濟寧州.	2026-11-30	太白酒樓記
