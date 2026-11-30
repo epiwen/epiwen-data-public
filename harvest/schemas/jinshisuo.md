@@ -66,28 +66,39 @@ the wrong leaf is worse than no link.
 
 **The volume**, always, and **single leaves read by hand**, in `ia-anchors.tsv`.
 
-Each entry of 石索 opens with its heading in the right margin of the leaf, cut large and
-legible. Those can be read one leaf at a time, and four volumes have now been read that way,
-exhaustively rather than by sampling: **96 anchors**, which between them are those volumes'
-tables of contents, something the book itself does not print.
+Each entry of 石索 opens with its heading at the top of a leaf, cut large and legible. Those
+can be read one leaf at a time, and four volumes have now been read that way, exhaustively
+rather than by sampling: **111 anchors**, which between them are those volumes' tables of
+contents, something the book itself does not print.
 
-| volume | read | entries |
-|---|---|---|
-| 石索 二 | all 194 leaves | **28, the Han steles** |
-| 石索 三 | all 181 leaves | 1: the whole volume is the Wu family shrine, its plates numbered rather than named |
-| 石索 四 | leaves 1 to 115 | 18, Han down to the 魏 boundary at leaf 111 |
-| 石索 五 | all 185 leaves | 49, Northern Wei to Yuan |
+| volume | read | band | entries |
+|---|---|---|---|
+| 石索 二 | all 194 leaves | right margin | **28, the Han steles** |
+| 石索 三 | all 181 leaves | right margin | 1: the whole volume is the Wu family shrine, its plates numbered rather than named |
+| 石索 四 | all 171 leaves | full width | **33**, the Wu family pictorial stones, the Han steles, then Wei and Wu |
+| 石索 五 | all 185 leaves | right margin | 49, Northern Wei to Yuan |
 
 石索 一 was mapped and left alone: 石鼓文, the Qin carvings and numbered pictorial stones,
 with no Han stele in it. 石索 六 is roof tiles and bricks.
 
 ### The Han steles, and what the catalogue already holds
 
-石索 二 is the Han stele volume and 石索 四 carries the rest. Fifteen of the register's
-inscriptions now reach a leaf read by hand, among them 魯相韓勑造孔廟禮器碑 (石索 二 leaf 64),
-乙瑛碑 (leaf 56), 孔宙碑 (leaf 80), 史晨碑 front and back (leaves 96 and 102), 魯峻碑 (145),
-衡方碑 (165), 婁壽碑 (175), 西狹頌 (119), 成陽靈臺碑 (133), 華山廟碑 (155), 夏承碑 (107),
-嵩山太室神道石闕銘 (10), 張遷碑 (石索 四 leaf 60), 州輔碑 (101) and 魯相謁孔廟殘碑 (105).
+石索 二 is the Han stele volume and 石索 四 carries the rest. **Twenty-six** of the
+register's inscriptions now reach a leaf read by hand. That figure is counted mechanically,
+not by eye: a register name or one of its `alt` forms must equal an anchor's name or one of
+its `also` aliases, or contain it, or be contained in it, with containment allowed only from
+four characters up so that a short form such as 紀功碑 cannot match at large.
+
+From **石索 二**: 魯相韓勑造孔廟禮器碑 (leaf 64), 乙瑛碑 (56), 孔宙碑 (80), 史晨碑 front and
+back (96 and 102), 司隸校尉魯峻碑 (145), 衡方碑 (165), 婁壽碑 (175), 李翕西狹頌 (119),
+成陽靈臺碑 (133), 西嶽華山廟碑 (155), 淳于長夏承碑 (107), 嵩山太室神道石闕銘 (10),
+北海相景君碑 (36), 石門頌 (48) and 郙閣頌 (126).
+
+From **石索 四**: 武梁祠堂畫像 (leaves 22 and 30), 張遷碑 (60), 後漢竹邑侯相張壽碑 (91),
+吉成侯州輔碑 (101), 魯相謁孔廟殘碑 (105), 魏公卿上尊號奏 (111), 受禪表 (129), 孔羨碑 (139)
+and 吳天璽紀功碑 (157). Five of those nine came out of the full-width sweep.
+
+From **石索 五**: 尖山摩崖 (88).
 
 For a stele the surveys also photograph, the index now shows all three at once: 孔宙碑 gives
 the 1939 plate, the text volume's discussion of it, and the 1821 woodcut.
@@ -114,9 +125,9 @@ leaves are now recorded for what they are.
 
 ### Method, including what failed
 
-Every leaf's right margin was fetched through the IIIF image API and laid out as contact
-sheets; every leaf that showed a heading was fetched again, larger, and read a second time;
-the few still unclear were fetched whole.
+Every leaf was fetched through the IIIF image API and laid out as contact sheets; every leaf
+that showed a heading was fetched again, larger, and read a second time; the few still
+unclear were fetched whole.
 
 Deciding by eye which leaves carry a heading is the weak link in that, so it was measured
 instead: a heading is cut large and continuation prose small, which should show as the
@@ -125,10 +136,36 @@ rubbings are solid black and produce runs as long as any large character, so hea
 5 to 15 and continuations 5 to 19, with no separation at all. The detector was dropped and
 the spotting stayed visual, at twice the magnification.
 
-An entry's first column is its rightmost, so a heading always falls in the margin the sweep
-reads. One would be missed only if a new entry began partway down a leaf whose top still
-carried the previous entry's text. Nothing of the kind appears in these volumes, but a margin
-sweep cannot prove the absence.
+**The band was widened for 石索 四, and it mattered.** The first three volumes were read
+through the rightmost 27 per cent of each leaf, on the reasoning that an entry's first column
+is its rightmost. 石索 四 was read that way as far as leaf 115 and then again across the full
+width, which is the reading recorded here. The wider band found six headings the narrow one
+cannot see:
+
+- four set **horizontally across the top** of a wide plate, reading right to left over the
+  middle of the leaf: 漢山陽麐鳳碑 (78), 漢竹邑侯相張壽殘碑 (91), 漢永初殘石六種 (95) and
+  黃初石刻 (153);
+- one standing in the **second** column, because the first still carried the end of the
+  previous plate: 魏太和景元石門摩崖 (149);
+- the **opening leaf**, where the entry heading 武氏左右室畫像十石 sits beside the volume
+  title and the compilers' names rather than in the margin (leaf 2).
+
+A second distinction had to be drawn in the pictorial section, and it is a judgement rather
+than a rule the book states. Every plate carries a label at its right edge. Labels cut
+**white on black** belong to the rubbing: they are the cartouches carved on the stone,
+naming an auspicious omen or a figure. Labels printed **black on white** are the editors',
+and they are of two kinds, a plate number within one monument (左石三, 畫像石二 餘二石未錄)
+and the name of a new monument (嘉祥劉村洪福院漢畫像石). Only the second kind is an entry,
+which is why leaves 46, 52, 53 and 57 are anchored while their neighbours are not.
+
+So **the three volumes read through the narrow band may hold horizontal headings that were
+never in view.** Nothing says they do; nothing says they do not. They have not been swept
+again.
+
+What the full-width sweep still cannot see: it reads the top third of a leaf, where a heading
+belongs. One would be missed only if a new entry began lower down a leaf whose upper part
+still carried the previous entry. Nothing of the kind appears in 石索 四, but the sweep
+cannot prove the absence.
 
 Four readings remain uncertain and say so in the file rather than being tidied up: the fourth
 character of 漢永元[?]閣石刻, the third of 漢金[?]闕, the second of 隋[?]魏曹子建碑 and the

@@ -16,23 +16,50 @@
 # nothing to test it against, and an untestable model that silently sends a
 # reader to the wrong leaf is worse than no link.
 #
-# HOW THE VOLUMES WERE READ. Exhaustively, not by sampling. Every leaf's right
-# margin was fetched through the IIIF image API and laid out as contact sheets;
-# every leaf that showed a heading was fetched again, larger, and read a second
-# time; the few still unclear were fetched whole. Two readings of every line, and
-# the handful that remain uncertain say so in the `shows` column rather than
-# being tidied up.
+# HOW THE VOLUMES WERE READ. Exhaustively, not by sampling. Every leaf was
+# fetched through the IIIF image API and laid out as contact sheets; every leaf
+# that showed a heading was fetched again, larger, and read a second time; the
+# few still unclear were fetched whole. Two readings of every line, and the
+# handful that remain uncertain say so in the `shows` column rather than being
+# tidied up.
 #
-#   石索 五   2026-11-30   all 185 leaves      49 entries
-#   石索 二   2026-11-30   all 194 leaves      28 entries, the Han steles
-#   石索 三   2026-11-30   all 181 leaves       1 entry: the whole volume is the
-#                                              Wu family shrine, its plates
-#                                              numbered rather than named
-#   石索 四   2026-11-30   leaves 1-115        18 entries, Han to the 魏 boundary
-#                                              at leaf 111
+#   石索 五   2026-11-30   all 185 leaves      49 entries   right margin
+#   石索 二   2026-11-30   all 194 leaves      28 entries   right margin
+#   石索 三   2026-11-30   all 181 leaves       1 entry     right margin
+#   石索 四   2026-11-30   all 171 leaves      33 entries   full width
 #
-# 石索 一 was mapped and left alone: it is 石鼓文, the Qin carvings and numbered
-# pictorial stones, with no Han stele in it. 石索 六 is roof tiles and bricks.
+# 石索 三 is a single entry because the whole volume is the Wu family shrine,
+# its plates numbered rather than named. 石索 一 was mapped and left alone: it
+# is 石鼓文, the Qin carvings and numbered pictorial stones, with no Han stele
+# in it. 石索 六 is roof tiles and bricks.
+#
+# THE BAND WAS WIDENED, AND IT MATTERED. The first three volumes were read
+# through the rightmost 27 per cent of each leaf, because an entry's first
+# column is its rightmost. 石索 四 was read that way as far as leaf 115, and
+# then again across the full width, which is how the volume is recorded here.
+# The wider band found headings the narrow one cannot see:
+#
+#   - headings set HORIZONTALLY across the top of a wide plate, reading right
+#     to left over the middle of the leaf: 漢山陽麐鳳碑 (78), 漢竹邑侯相張壽殘碑
+#     (91), 漢永初殘石六種 (95), 黃初石刻 (153);
+#   - a heading standing in the second column because the first still carries
+#     the end of the previous plate: 魏太和景元石門摩崖 (149);
+#   - the opening leaf, where the entry heading sits beside the volume title
+#     and the compilers' names rather than in the margin: leaf 2.
+#
+# A second distinction had to be drawn in the pictorial section, and it is a
+# judgement, not a rule the book states. Every plate carries a label at its
+# right edge. Labels cut WHITE ON BLACK are part of the rubbing: they are the
+# cartouches carved on the stone itself, naming an auspicious omen or a figure.
+# Labels printed BLACK ON WHITE are the editors', and they are of two kinds: a
+# plate number within one monument (左石三, 畫像石二 餘二石未錄) and the name of
+# a new monument (嘉祥劉村洪福院漢畫像石). Only the second kind is an entry, and
+# that is why leaves 46, 52, 53 and 57 are anchored while their neighbours are
+# not.
+#
+# So the three volumes read through the narrow band may hold headings of the
+# first sort that were never in view. Nothing says they do; nothing says they
+# do not. They have not been swept again.
 #
 # WHAT WAS TRIED AND FAILED, because the method matters. Deciding by eye which
 # leaves carry a heading is the weak link, so it was measured instead: a heading
@@ -42,11 +69,11 @@
 # headings score 5 to 15 and continuations 5 to 19. The detector was dropped and
 # the spotting stayed visual, at twice the magnification.
 #
-# ITS ONE BLIND SPOT. An entry's first column is its rightmost, so a heading is
-# always in the margin this sweep read. A heading would be missed only if a new
-# entry began partway down a leaf whose top still carried the previous entry's
-# text. Nothing of the kind was seen in 石索 五, where every entry starts on its
-# own leaf, but the sweep cannot prove the absence.
+# WHAT THE FULL-WIDTH SWEEP STILL CANNOT SEE. It reads the top third of each
+# leaf, where a heading belongs. A heading would be missed only if a new entry
+# began lower down a leaf whose upper part still carried the previous entry.
+# Nothing of the kind was seen in 石索 四, where every entry starts at the top
+# of its leaf, but the sweep cannot prove the absence.
 #
 # scan is the 0-based index used in the IIIF id (id$N) and in IA's own
 # /page/nN URL, which is the same number. Leaf N+1 of the scan sequence.
@@ -138,21 +165,36 @@
 02090581.cn	191	漢不其令董君闕	Gate-pillar of Lord Dong, Prefect of Buqi	inscription	The heading reads 漢不其令董君闕.	2026-11-30	董君闕
 02090581.cn	193	漢金恭闕	Gate-pillar of Jin Gong	inscription	The heading reads 漢金[?]闕; the third character is indistinct and is read 恭.	2026-11-30	
 02090582.cn	4	漢武氏祠石闕	Gate-pillars of the Wu family shrine	inscription	The heading reads 漢武氏祠石闕, at 紫雲山 in 嘉祥, Shandong. It opens 石索 三, whose remaining 170-odd leaves are this one monument's plates, numbered 一之二, 二之一 and so on through 前石, 後石 and 左石.	2026-11-30	武氏祠;武氏石闕;武梁祠
+02090583.cn	2	武氏左右室畫像十石	The ten stones of the Wu family left and right chambers, pictorial	inscription	The volume's opening leaf: 石索四 over the compilers' names, then the section title 碑碣四 and this heading, with the first plate marked 石一.	2026-11-30	武氏祠畫像;武氏左右室畫像
 02090583.cn	22	漢武氏石室祥瑞圖一	Auspicious omens of the Wu family stone chamber, one	inscription	The heading reads 漢武氏石室祥瑞圖一.	2026-11-30	武氏石室畫像;武梁祠堂畫像;祥瑞圖
 02090583.cn	30	漢武氏石室祥瑞圖二	Auspicious omens of the Wu family stone chamber, two	inscription	The heading reads 漢武氏石室祥瑞圖二.	2026-11-30	武氏石室畫像;祥瑞圖
+02090583.cn	46	孔子見老子畫像	Pictorial stone of Confucius meeting Laozi	inscription	The heading reads 孔子見老子畫像, with the note 本在武梁祠今零落殘字: once at the Wu Liang shrine, now scattered fragments.	2026-11-30	孔子見老子;孔子見老子畫像石
+02090583.cn	52	嘉祥劉村洪福院漢畫像石	Han pictorial stones of the Hongfu cloister at Liu village, Jiaxiang	inscription	The heading reads 嘉祥劉村洪福院漢畫像石, followed by 三石錄一: of three stones, the first recorded.	2026-11-30	劉村洪福院畫像;洪福院漢畫像石
+02090583.cn	53	嘉祥焦城村漢畫像石	Han pictorial stones of Jiaocheng village, Jiaxiang	inscription	The heading reads 嘉祥焦城村漢畫像石, numbered 一; its second stone is at leaf 55, where the label adds 餘二石未錄, the remaining two not recorded.	2026-11-30	焦城村漢畫像石
+02090583.cn	57	曲阜元聖廟周公負扆圖	The Duke of Zhou with the screen at his back, Yuansheng temple, Qufu	inscription	The heading reads 曲阜元聖廟周公負扆圖.	2026-11-30	周公負扆圖;元聖廟畫像
 02090583.cn	58	漢兖州刺史王穉子雙闕	Paired gate-pillars of Wang Zhizi, Inspector of Yanzhou	inscription	The heading reads 漢兖州刺史王穉子雙闕.	2026-11-30	王穉子闕;王稚子闕
 02090583.cn	60	漢穀城長蕩陰令張遷碑	Stele of Zhang Qian, Prefect of Gucheng and Dangyin	inscription	The heading reads 漢穀城長蕩陰令張遷碑.	2026-11-30	張遷碑;穀城長蕩陰令張君表頌
 02090583.cn	72	漢小黃門譙敏碑	Stele of Qiao Min, Junior Attendant of the Yellow Gate	inscription	The heading reads 漢小黃門譙敏碑.	2026-11-30	譙敏碑
-02090583.cn	77	漢麃麟碑	Biao Lin stele	inscription	The heading reads 漢麃麟碑; the note beneath begins 本名 and gives another name for it, which is not legible here.	2026-11-30	
+02090583.cn	77	漢麃麟碑	Biao Lin stele	inscription	The heading reads 漢麃麟碑; the note beneath gives its original name, 本名麒麟鳳皇碑, and says the 洪 compendium lost its tail.	2026-11-30	
+02090583.cn	78	漢山陽麐鳳碑	Han stele of the unicorn and the phoenix, Shanyang	inscription	The heading is set across the top of the leaf and reads 漢山陽麐鳳碑; the plate shows the two creatures above their carved eulogies.	2026-11-30	山陽麐鳳碑;麟鳳碑
 02090583.cn	79	漢齋祠畫像	Pictorial stones of a fasting shrine	inscription	The heading reads 漢齋祠畫像, marked 繪本, a drawn copy; the note places the stone near 鄒縣.	2026-11-30	
 02090583.cn	81	漢安仙集題字	Inscribed characters of the Anxian collection	inscription	The heading reads 漢安仙集題字, at a cave in Jiezhou.	2026-11-30	
 02090583.cn	83	漢永壽石門殘刻	Yongshou era fragment at the Shimen	inscription	The heading reads 漢永壽石門殘刻, at the Shimen in 褒城縣.	2026-11-30	永壽石門殘刻
 02090583.cn	85	漢殘碑	Fragmentary Han stele	inscription	The heading reads 漢殘碑; the note says it was obtained from a temple at 單縣.	2026-11-30	
 02090583.cn	89	漢閬中長韓仁銘	Inscription of Han Ren, Prefect of Langzhong	inscription	The heading reads 漢閬中長韓仁銘: the stone is at Kaifeng, Henan, three 尺 eight 寸 wide.	2026-11-30	韓仁銘
-02090583.cn	95	漢永初殘碑	Yongchu era fragmentary stele	inscription	The heading is set across the top and reads 漢永初殘[碑].	2026-11-30	
+02090583.cn	91	漢竹邑侯相張壽殘碑	Fragmentary Han stele of Zhang Shou, Chancellor to the Marquis of Zhuyi	inscription	The heading is set across the top of the leaf and reads 漢竹邑侯相張壽殘碑.	2026-11-30	張壽碑;張夀碑;竹邑侯相張壽碑;後漢竹邑侯相張壽碑
+02090583.cn	95	漢永初殘石六種	Six Yongchu era stone fragments	inscription	The heading is set across the top of the leaf and reads 漢永初殘石六種; the six are labelled 殘石二 to 殘石六 on leaves 96 to 100.	2026-11-30	
 02090583.cn	101	漢州輔碑殘字	Surviving characters of the Zhou Fu stele	inscription	The heading reads 漢州輔碑殘字, with a note that the 洪 compendium ascribes it to Cai Yong.	2026-11-30	吉成侯州輔碑;州輔碑
 02090583.cn	102	石獸膊題字	Inscribed characters on a stone beast's shoulder	inscription	The heading reads 石獸膊題字.	2026-11-30	
 02090583.cn	103	漢竹葉碑	Bamboo-leaf stele	inscription	The heading reads 漢竹葉碑, 縮本, a reduced copy; the stele is held by the Yan family's 樂圃 at Qufu.	2026-11-30	
 02090583.cn	105	漢魯相謁孔廟殘碑	Fragmentary stele on a Chancellor of Lu visiting the Kong temple	inscription	The heading reads 漢魯相謁孔廟殘碑, 縮本, at 濟寧州.	2026-11-30	魯相謁孔廟殘碑
-02090583.cn	107	漢朱君長三字石刻	The three characters Zhu Junchang, carved	inscription	The heading reads 漢朱君長三字石刻, at 濟寧州.	2026-11-30	朱君長刻石
+02090583.cn	107	漢朱君長三字石	The three characters Zhu Junchang, on stone	inscription	The heading reads 漢朱君長三字石, at 濟寧州.	2026-11-30	朱君長刻石;朱君長三字石刻
 02090583.cn	109	蜀侍中楊公石闕	Gate-pillar of Lord Yang, Palace Attendant of Shu	inscription	The heading reads 蜀侍中楊公石闕, in 綿州, Sichuan. The last entry before the volume turns to Wei with the 魏上尊號奏 at leaf 111.	2026-11-30	楊公石闕
+02090583.cn	111	魏上尊號奏	Wei memorial requesting the imperial title	inscription	The heading reads 魏上尊號奏: the first entry of the Wei section, which the volume reaches here. The notes at leaves 126 and 128 count 二千三百五十 odd characters.	2026-11-30	上尊號碑;魏公卿上尊號奏;魏公卿將軍上尊號奏;公卿上尊號碑
+02090583.cn	129	魏受禪碑	Wei stele of the abdication received	inscription	The heading reads 魏受禪碑, with 碑額 beside it for the title panel.	2026-11-30	受禪表;受禪碑
+02090583.cn	139	魏脩孔子廟碑	Wei stele on the repair of the Confucius temple	inscription	The heading reads 魏脩孔子廟碑.	2026-11-30	孔羨碑;魏修孔子廟碑;魯孔子廟碑
+02090583.cn	149	魏太和景元石門摩崖	Wei Taihe and Jingyuan cliff carvings at the Shimen	inscription	The heading reads 魏太和景元石門摩崖 and stands in the second column, the first still carrying the previous plate.	2026-11-30	石門摩崖;太和石門;景元題字
+02090583.cn	151	魏曹子建飛龍篇	Cao Zhi's Flying Dragon piece, Wei	inscription	The heading reads 魏曹子建飛龍篇.	2026-11-30	曹子建碑;飛龍篇;曹植飛龍篇
+02090583.cn	153	黃初石刻	Huangchu era stone carving	inscription	The heading is set across the top of the leaf and reads 黃初石刻.	2026-11-30	魏黃初石刻
+02090583.cn	157	吳天璽紀功碣	Wu stele recording merit, Tianxi era	inscription	The heading reads 吳天璽紀功碣, and the note beneath identifies it: 即天發神讖[碑]. A Song visitor's 題記 follows at leaf 163 and the 釋文 at leaf 164.	2026-11-30	天發神讖碑;天璽紀功碑;天璽紀功刻石;呉天璽紀功碑;吳天璽元年紀功碑
+02090583.cn	168	大風歌碑	Stele of the Great Wind song	inscription	The heading reads 大風歌碑, the volume's last entry. The closing note at leaf 170 doubts it: 時相傳為曹喜[書] … 即非漢刻, said to be Cao Xi's hand and so not a Han carving.	2026-11-30	漢高祖大風歌碑;大風歌
